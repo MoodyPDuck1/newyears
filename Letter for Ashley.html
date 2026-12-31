@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Letter for Ashley</title>
+<meta name="description" content="A New Year’s letter for Ashley. An illustrated envelope dodges taps until local midnight, then opens with fireworks and 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Yellowtail&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#fff5e9;
+  --gold:#f7d08a;
+  --sage:#8fb398;
+  --sage-deep:#4c6e55;
+  --rose:#d4607a;
+  --plum:#261645;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 12%, #f7d08a18, transparent 70%),
+    linear-gradient(#060a21,#25164b 48%,#7d3964 78%,#df8265) #060a21 fixed;
+  color:var(--ink);
+  font:300 clamp(1rem,2.6vw,1.15rem)/1.65 Fraunces,Georgia,serif;
+  text-align:center;
+  padding-top:var(--safe-top);
+  padding-bottom:var(--safe-bottom);
+}
+
+#scene{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:clamp(220px,36dvh,380px);
+  pointer-events:none;
+  z-index:1;
+}
+canvas#fx{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:3;
+}
+
+main{
+  position:relative;
+  z-index:2;
+  max-width:38rem;
+  min-height:100dvh;
+  margin:auto;
+  padding:clamp(2.5rem,7dvh,4.2rem) clamp(.85rem,4vw,1.5rem) clamp(9rem,24dvh,15rem);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.hero-head{width:100%}
+h1{
+  font-weight:600;
+  font-size:clamp(1.65rem,7.2vw,2.9rem);
+  line-height:1.15;
+  margin:0;
+  text-shadow:0 0 32px #f7d08a66,0 4px 18px #0009;
+}
+#clock{
+  margin-top:.45rem;
+  font-size:clamp(.82rem,3.4vw,.98rem);
+  color:#fff5e9c8;
+  letter-spacing:.03em;
+}
+#count{
+  margin-top:.2rem;
+  font-size:clamp(2.1rem,11vw,4.1rem);
+  line-height:1.1;
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 28px #f7d08a55;
+}
+
+#env{
+  position:relative;
+  display:block;
+  width:min(28rem,92vw);
+  aspect-ratio:3/2;
+  margin:clamp(1.8rem,6dvh,3.4rem) auto 1.1rem;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  perspective:1100px;
+  transition:translate .42s cubic-bezier(.22,1.5,.36,1),rotate .42s ease;
+  filter:drop-shadow(0 24px 28px #030412b8);
+  will-change:translate,rotate;
+}
+#env svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+#flap{
+  transform-origin:50% 0%;
+  transition:transform .9s cubic-bezier(.22,1,.36,1);
+  backface-visibility:visible;
+}
+#env.open #flap{transform:rotateX(180deg)}
+#seal{transition:opacity .35s ease,transform .45s ease;transform-origin:300px 225px}
+#env.open #seal{opacity:0;transform:scale(.4)}
+
+#note{
+  min-height:1.6em;
+  margin:.25rem auto 0;
+  padding:0 .5rem;
+  color:#ffe7bd;
+  font-style:italic;
+  text-shadow:0 2px 12px #000a;
+}
+
+#year{
+  position:relative;
+  font:600 clamp(5rem,28vw,10.8rem)/.95 Fraunces,Georgia,serif;
+  letter-spacing:.04em;
+  margin:.35rem 0 .6rem;
+  background:linear-gradient(105deg,#b87d2e 0%,#fff8d6 26%,#f7d08a 48%,#b9d6be 64%,#fff8d6 82%,#c8903c 100%) 0/220% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 26px #ffc56bb3) drop-shadow(0 0 65px #8fb39859);
+  animation:shine 4.2s linear infinite,pulse 2.6s ease-in-out infinite alternate;
+}
+
+article#letter{
+  position:relative;
+  width:100%;
+  text-align:left;
+  color:#352134;
+  background:
+    radial-gradient(circle at 14% 12%,#ffffffd8,transparent 46%),
+    radial-gradient(circle at 88% 92%,#8fb3982e,transparent 52%),
+    repeating-linear-gradient(#fffaf0 0 2.15rem,#e4ece3 2.15rem calc(2.15rem + 1px));
+  padding:clamp(1.85rem,6vw,2.9rem) clamp(1.25rem,5vw,2.35rem);
+  border-radius:6px;
+  border:1.5px solid var(--sage);
+  box-shadow:
+    0 0 0 7px #fffaf0,
+    0 0 0 9.5px #c99a4e,
+    0 28px 68px #000000ad,
+    0 0 90px #f7d08a4d;
+  font:400 clamp(1.36rem,4.7vw,1.72rem)/2.15rem 'Yellowtail',cursive;
+  margin:1.25rem 0 0;
+}
+article#letter::before{
+  content:"✿";
+  position:absolute;
+  top:.75rem;
+  right:1.05rem;
+  color:var(--sage-deep);
+  font:1.25rem/1 serif;
+  opacity:.85;
+}
+article#letter p{margin:0 0 2.15rem}
+article#letter p:last-child{margin-bottom:0}
+.sage-ink{color:var(--sage-deep)}
+
+#actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.55rem;
+  margin-top:1.45rem;
+  width:100%;
+}
+button.pill{
+  font:400 clamp(.88rem,3.6vw,1rem)/1 Fraunces,Georgia,serif;
+  color:var(--ink);
+  background:#090d2ad4;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  padding:.78rem 1.25rem;
+  min-height:44px;
+  cursor:pointer;
+  backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px #0007;
+  transition:transform .2s,background .25s,border-color .25s;
+}
+button.pill:hover{background:#f7d08a24;transform:translateY(-2px)}
+button.pill[aria-pressed="true"]{background:#8fb39836;border-color:var(--sage)}
+
+[hidden]{display:none!important}
+@keyframes shine{to{background-position:220% 50%}}
+@keyframes pulse{
+  from{filter:drop-shadow(0 0 20px #ffc56b88) drop-shadow(0 0 46px #8fb3983b)}
+  to{filter:drop-shadow(0 0 38px #fff2c6d9) drop-shadow(0 0 82px #f7d08a7a)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  #year{background:none;-webkit-text-fill-color:var(--gold);color:var(--gold)}
+}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c9677a"/>
+      <stop offset=".35" stop-color="#3d2a66"/>
+      <stop offset="1" stop-color="#0b0c28"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 190H1200V320H0Z" fill="url(#sea)"/>
+  <path d="M0 150L90 90l50 35 90-95 75 80 45-30 110 105 70-20 140 45H0Z" fill="#4c2c63"/>
+  <path d="M0 220l110-75 60 30 100-70 130 110 110-25 190 90 90 40H0Z" fill="#1d1440"/>
+  <path d="M760 215h180M820 232h210M720 250h130M900 265h220M790 288h170" stroke="#ffd9a0" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M0 285Q240 235 500 295T1200 300V320H0Z" fill="#080a20"/>
+</svg>
+
+<canvas id="fx"></canvas>
+
+<main>
+  <div class="hero-head">
+    <h1 id="title">Sealed until midnight</h1>
+    <div id="clock"></div>
+    <div id="count"></div>
+  </div>
+
+  <button id="env" type="button" aria-label="Letter for Ashley">
+    <svg viewBox="0 0 600 400">
+      <defs>
+        <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fff3e2"/>
+          <stop offset="1" stop-color="#e9c3b4"/>
+        </linearGradient>
+        <filter id="grain">
+          <feTurbulence baseFrequency=".8" numOctaves="3" result="n"/>
+          <feColorMatrix values="0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .18 0"/>
+          <feComposite operator="in" in2="SourceGraphic"/>
+          <feBlend in2="SourceGraphic" mode="multiply"/>
+        </filter>
+      </defs>
+      <rect width="600" height="400" rx="12" fill="url(#p)" filter="url(#grain)"/>
+      <path d="M0 0L300 230 600 0M0 400L250 195M600 400L350 195" fill="none" stroke="#b98579" stroke-width="2" opacity=".6"/>
+      <rect x="12" y="12" width="576" height="376" rx="8" fill="none" stroke="#8fb398" stroke-width="2.2"/>
+      <rect x="18" y="18" width="564" height="364" rx="5" fill="none" stroke="#c99a4e" stroke-width="1.3" opacity=".8"/>
+      <text x="300" y="345" text-anchor="middle" font-family="Dancing Script,cursive" font-size="52" fill="#4a2440">Letter for Ashley</text>
+      <path d="M175 362q125 14 250-2" fill="none" stroke="#8fb398" stroke-width="2.2"/>
+      <g fill="none" stroke="#6d8a70" stroke-width="2.5" stroke-linecap="round">
+        <path d="M30 375Q50 300 105 270M48 335q-20-5-24-24q22 0 24 24M62 314q28 2 35-15q-25-7-35 15M82 290q-12-19-2-32q17 13 2 32"/>
+        <path d="M570 375Q550 300 495 270M552 335q20-5 24-24q-22 0-24 24M538 314q-28 2-35-15q25-7 35 15M518 290q12-19 2-32q-17 13-2 32"/>
+      </g>
+    </svg>
+
+    <svg id="flap" viewBox="0 0 600 400">
+      <path d="M4 2H596L322 224q-22 16-44 0Z" fill="#f2d3c4" filter="url(#grain)" stroke="#c99a4e" stroke-width="2.5"/>
+      <path d="M45 18H555L310 215q-10 7-20 0Z" fill="none" stroke="#8fb398" stroke-width="1.6" opacity=".8"/>
+    </svg>
+
+    <svg viewBox="0 0 600 400">
+      <g id="seal">
+        <path d="M300 178c22-4 30 9 42 15 16 9 8 25 11 40s-15 20-24 32-27 2-42 3-23-16-32-27 2-24 0-38 17-17 25-24z" fill="#9c1f42"/>
+        <circle cx="300" cy="225" r="36" fill="none" stroke="#8fb398" stroke-width="2.4" opacity=".9"/>
+        <circle cx="300" cy="225" r="32" fill="none" stroke="#d4607a" stroke-width="2.2"/>
+        <text x="300" y="242" text-anchor="middle" font-family="Yellowtail,cursive" font-size="50" fill="#f7d08a">A</text>
+      </g>
+    </svg>
+  </button>
+
+  <p id="note" aria-live="polite">Go on, try to open it.</p>
+
+  <div id="year" hidden>2027</div>
+
+  <article id="letter" hidden>
+    <p><span class="sage-ink">Dear Ashley,</span></p>
+    <p>Happy New Year! </p>
+    <p>I wish I was with you to give you that midnight kiss but I am sending one your way as you read this. I have that true kiss saved and waiting for you when you're back. Who knows what will happen day by day, but I am looking forward to finding out.</p>
+    <p>In the big <span class="sage-ink">2027</span> I hope you receive all that you desire. </p>
+    <p>Yours Truly,<br>Richy</p>
+  </article>
+
+  <div id="actions" hidden>
+    <button class="pill" id="more" type="button">More fireworks</button>
+    <button class="pill" id="music" type="button" aria-pressed="false">Play Music</button>
+    <button class="pill" id="reseal" type="button">Seal again</button>
+  </div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id),env=$('env'),cv=$('fx'),g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const midnight=new Date(2027,0,1).getTime();
+const ready=()=>Date.now()>=midnight;
+const lines=['Nope! Not yet.','Too slow.','Patience, Ashley.','Nice try!','Still sealed. Still running.'];
+
+let opened=false,tries=0,sparks=[],shells=[],audio,playing=false,songTimer=null;
+const stars=Array.from({length:150},()=>[Math.random(),Math.random()*.72,Math.random()*1.5+.35,Math.random()*7]);
+
+function resizeCanvas(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  const w=innerWidth,h=innerHeight;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){
+    cv.width=Math.round(w*dpr);
+    cv.height=Math.round(h*dpr);
+  }
+  g.setTransform(dpr,0,0,dpr,0,0);
+}
+
+function burst(x,y,n=120,power=7.2){
+  if(calm)return;
+  const hues=[42,135,335,195,265,20];
+  const base=hues[Math.random()*hues.length|0];
+  for(let i=0;i<n;i++){
+    const a=(Math.PI*2*i)/n+(Math.random()-.5)*.22;
+    const v=(.25+Math.sqrt(Math.random())*.85)*power;
+    const h=i%5===0?135:base+(Math.random()*28-14);
+    sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,decay:.009+Math.random()*.009,c:`hsl(${h} 95% ${64+Math.random()*24}%)`});
+  }
+}
+
+function launchShell(tx=innerWidth*(.14+Math.random()*.72),ty=innerHeight*(.1+Math.random()*.34)){
+  if(calm)return;
+  const sx=tx+(Math.random()-0.5)*110;
+  shells.push({x:sx,y:innerHeight+12,vx:(tx-sx)*.018,vy:-(Math.sqrt(2*.16*(innerHeight-ty))*.97),ty,trail:[]});
+}
+
+function draw(t){
+  resizeCanvas();
+  const w=innerWidth,h=innerHeight;
+  g.clearRect(0,0,w,h);
+
+  g.fillStyle='#fff';
+  for(const [x,y,r,p] of stars){
+    g.globalAlpha=.25+.35*Math.sin(t/680+p);
+    g.fillRect(x*w,y*h,r,r);
+  }
+
+  g.globalCompositeOperation='lighter';
+  g.lineCap='round';
+
+  for(let i=shells.length-1;i>=0;i--){
+    const sh=shells[i];
+    sh.trail.push({x:sh.x,y:sh.y});
+    if(sh.trail.length>9)sh.trail.shift();
+    sh.x+=sh.vx;sh.y+=sh.vy;sh.vy+=.16;
+    g.strokeStyle='#f7d08a';
+    g.lineWidth=2;
+    g.globalAlpha=.85;
+    g.beginPath();
+    sh.trail.forEach((pt,idx)=>idx?g.lineTo(pt.x,pt.y):g.moveTo(pt.x,pt.y));
+    g.stroke();
+    if(sh.vy>=0||sh.y<=sh.ty){
+      burst(sh.x,sh.y,115,6.8);
+      shells.splice(i,1);
+    }
+  }
+
+  sparks=sparks.filter(s=>(s.l-=s.decay)>0);
+  for(const s of sparks){
+    s.vx*=.97;s.vy=s.vy*.97+.065;s.x+=s.vx;s.y+=s.vy;
+    g.strokeStyle=s.c;
+    for(const [lw,a] of [[7,.16],[2.1,1]]){
+      g.lineWidth=lw;g.globalAlpha=s.l*a;
+      g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-s.vx*3.8,s.y-s.vy*3.8);g.stroke();
+    }
+  }
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+
+const show=()=>{
+  burst(innerWidth*.5,innerHeight*.3,150,8.2);
+  for(let i=0;i<18;i++)setTimeout(()=>launchShell(),i*240);
+};
+
+function stopSong(){
+  clearTimeout(songTimer);
+  if(audio){audio.close().catch(()=>{});audio=null;}
+  playing=false;
+  $('music').setAttribute('aria-pressed','false');
+  $('music').textContent='Play Music';
+}
+
+function song(){
+  stopSong();
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  audio=new Ctx();
+  if(audio.state==='suspended')audio.resume();
+  playing=true;
+  $('music').setAttribute('aria-pressed','true');
+  $('music').textContent='Stop Music';
+
+  const filter=audio.createBiquadFilter();
+  filter.type='lowpass';
+  filter.frequency.value=1550;
+  filter.connect(audio.destination);
+
+  // Gentle F-major / D-minor motif inspired by "Always With Me" (Spirited Away)
+  const N={
+    F3:174.61,G3:196.00,A3:220.00,Bb3:233.08,C4:261.63,D4:293.66,E4:329.63,
+    F4:349.23,G4:392.00,A4:440.00,Bb4:466.16,C5:523.25,D5:587.33,E5:659.25,F5:698.46
+  };
+  const phrase=[
+    [N.C5,1.5,N.F3],[N.A4,.5],[N.C5,1],[N.D5,1],
+    [N.C5,2,N.A3],[N.A4,1],
+    [N.G4,1.5,N.Bb3],[N.F4,.5],[N.G4,1],[N.A4,1],
+    [N.F4,2.5,N.F3],[N.C4,.5],
+    [N.A4,1.5,N.D4],[N.G4,.5],[N.A4,1],[N.C5,1],
+    [N.D5,1.5,N.Bb3],[N.C5,.5],[N.A4,1],
+    [N.G4,1.5,N.C4],[N.F4,.5],[N.G4,1],[N.E4,1],
+    [N.F4,3.5,N.F3]
+  ];
+  const beat=0.42;
+  let t=audio.currentTime+0.05,totalMs=0;
+  for(const [freq,beats,pad] of phrase){
+    const dur=beats*beat*1.22;
+    const o=audio.createOscillator(),v=audio.createGain();
+    o.type='sine';o.frequency.setValueAtTime(freq,t);
+    v.gain.setValueAtTime(0.0001,t);
+    v.gain.linearRampToValueAtTime(0.11,t+0.04);
+    v.gain.exponentialRampToValueAtTime(0.0006,t+dur);
+    o.connect(v).connect(filter);
+    o.start(t);o.stop(t+dur+0.04);
+    if(pad){
+      const po=audio.createOscillator(),pv=audio.createGain();
+      po.type='triangle';po.frequency.setValueAtTime(pad,t);
+      pv.gain.setValueAtTime(0.0001,t);
+      pv.gain.linearRampToValueAtTime(0.045,t+0.06);
+      pv.gain.exponentialRampToValueAtTime(0.0005,t+beat*2.8);
+      po.connect(pv).connect(filter);
+      po.start(t);po.stop(t+beat*2.9);
+    }
+    t+=beats*beat;
+    totalMs+=beats*beat*1000;
+  }
+  songTimer=setTimeout(stopSong,totalMs+550);
+}
+
+function tick(){
+  $('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  if(opened)return;
+  if(ready()){
+    $('title').textContent='It’s time, Ashley';
+    $('note').textContent='Tap your letter to break the seal.';
+    $('count').textContent='';
+    env.style.translate=env.style.rotate='';
+    return;
+  }
+  $('title').textContent='Sealed until midnight';
+  const s=Math.max(0,Math.ceil((midnight-Date.now())/1000)),d=Math.floor(s/86400);
+  $('count').textContent=(d?d+'d ':'')+[s/3600%24,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+}
+
+env.onclick=e=>{
+  if(opened)return;
+  if(!ready()){
+    const px=e.clientX||(innerWidth/2),py=e.clientY||(innerHeight/2);
+    burst(px,py,30,4.2);
+    const r=env.getBoundingClientRect(),pad=12;
+    const maxX=Math.max(0,(innerWidth-r.width)/2-pad);
+    const side=tries%2?1:-1;
+    const x=side*Math.min(maxX,maxX*(.35+Math.random()*.55));
+    const y=Math.max(-90,Math.min(180,Math.random()*240-110));
+    env.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    env.style.rotate=(side*(4+Math.random()*8)).toFixed(1)+'deg';
+    $('note').textContent=lines[tries++%lines.length];
+    return;
+  }
+  opened=true;
+  env.style.translate=env.style.rotate='';
+  env.classList.add('open');
+  song();
+  setTimeout(()=>{
+    env.hidden=true;
+    $('year').hidden=$('letter').hidden=$('actions').hidden=false;
+    $('title').textContent='Happy New Year, Ashley';
+    $('note').textContent='';
+    scrollTo({top:0,behavior:calm?'auto':'smooth'});
+    show();
+    if(window.gsap&&!calm){
+      gsap.from('#year',{scale:.25,opacity:0,duration:1.15,ease:'back.out(1.8)'});
+      gsap.from('#letter',{y:80,opacity:0,duration:.95,delay:.35,ease:'power3.out'});
+      gsap.from('#letter p',{opacity:0,y:14,stagger:.75,delay:.85});
+    }
+  },880);
+};
+
+$('more').onclick=show;
+$('music').onclick=()=>playing?stopSong():song();
+$('reseal').onclick=()=>{
+  stopSong();
+  opened=false;
+  env.hidden=false;
+  env.classList.remove('open');
+  env.style.translate=env.style.rotate='';
+  $('year').hidden=$('letter').hidden=$('actions').hidden=true;
+  tick();
+};
+
+tick();
+setInterval(tick,250);
+requestAnimationFrame(draw);
+addEventListener('resize',resizeCanvas);
+</script>
+</body>
+</html>
